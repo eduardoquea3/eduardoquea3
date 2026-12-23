@@ -1,0 +1,27 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import SectionTitle from "./SectionTitle.astro";
+import SolutionPuzzle from "./three/SolutionPuzzle";
+---
+
+<section
+  data-motion="about"
+  class="mx-auto w-[min(1120px,calc(100%-64px))] border-t border-line pb-40 pt-[25px] max-md:w-[calc(100%-40px)] max-md:pb-[100px]"
+  id="sobre-mi"
+>
+  <SectionLabel number="01" label="Sobre mí" />
+  <div data-motion="about-content" class="ml-[16.5%] mt-[74px] grid grid-cols-[1fr_300px] items-center gap-8 max-md:ml-0 max-md:mt-[50px] max-md:block">
+    <div>
+    <SectionTitle lead="Del problema" accent="a una solución clara." />
+    <div class="mt-[50px] grid max-w-[720px] grid-cols-2 gap-10 text-[.9rem] leading-[1.7] text-[#959b8f] max-md:block">
+      <p>
+        Me gusta entender qué necesita cada proyecto y convertirlo en software fácil de usar. Para eso, cuido tanto la experiencia de quien lo usa como la estructura que lo sostiene.
+      </p>
+      <p class="max-md:mt-[18px]">
+        Trabajo en distintas partes del desarrollo: interfaces, servicios y bases de datos. Acá podés conocer algunos de mis proyectos y las herramientas que uso.
+      </p>
+    </div>
+    </div>
+    <div class="max-md:mt-10 md:-mr-6"><SolutionPuzzle client:visible={{ rootMargin: "300px" }} /></div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+import ProjectCard from "./ProjectCard.astro";
+import SectionLabel from "./SectionLabel.astro";
+import SectionTitle from "./SectionTitle.astro";
+---
+
+<section
+  data-motion="projects"
+  class="mx-auto w-[min(1120px,calc(100%-64px))] border-t border-line pb-[170px] pt-[25px] max-md:w-[calc(100%-40px)] max-md:pb-[100px]"
+  id="proyectos"
+>
+  <SectionLabel number="03" label="Proyectos" />
+  <div
+    data-motion="projects-heading"
+    class="mb-[55px] ml-[16.5%] mt-[70px] flex items-end justify-between max-md:mb-[35px] max-md:ml-0 max-md:mt-[50px] max-md:block"
+  >
+    <SectionTitle lead="Proyectos" accent="que construí." />
+    <a
+      data-motion="interactive"
+      class="font-mono text-[.8rem] font-medium text-ink transition-colors hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime max-md:mt-[25px] max-md:inline-block"
+      href={`mailto:${site.email}`}
+    >
+      Hablemos de tu proyecto <span class="ml-1 text-lime">↗</span>
+    </a>
+  </div>
+  <div class="ml-[16.5%] grid grid-cols-2 gap-[18px] max-md:ml-0 max-md:grid-cols-1 max-md:gap-[45px]">
+    {projects.map((project, index) => (
+      <ProjectCard project={project} number={String(index + 1).padStart(2, "0")} />
+    ))}
+  </div>
+</section>

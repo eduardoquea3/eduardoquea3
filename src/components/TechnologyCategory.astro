@@ -1,0 +1,26 @@
+---
+import type { TechnologyCategory } from "../data/technologies";
+import TechnologyItem from "./TechnologyItem.astro";
+import TechnologyScene from "./three/TechnologyScene";
+
+interface Props {
+  category: TechnologyCategory;
+  /** Places the scene on the right, so consecutive categories alternate. */
+  reversed: boolean;
+}
+
+const { category, reversed } = Astro.props;
+---
+
+<div data-motion="technology-category" class="grid grid-cols-2 items-center gap-14 max-md:block">
+  <div data-motion="technology-scene" class:list={[reversed && "md:order-last"]}>
+    <TechnologyScene client:visible={{ rootMargin: "400px" }} scene={category.scene} />
+  </div>
+  <div class="max-md:mt-6">
+    <h3 class="font-display text-[clamp(1.9rem,3vw,2.7rem)] font-semibold leading-none tracking-[-.06em]">{category.name}</h3>
+    <p class="mb-6 mt-4 max-w-[400px] text-[.9rem] leading-[1.6] text-muted">{category.summary}</p>
+    <div class="grid grid-cols-2 border-t border-line">
+      {category.items.map((technology) => <TechnologyItem technology={technology} />)}
+    </div>
+  </div>
+</div>

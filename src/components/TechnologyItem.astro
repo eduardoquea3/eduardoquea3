@@ -1,0 +1,27 @@
+---
+import type { Technology } from "../data/technologies";
+
+interface Props {
+  technology: Technology;
+}
+
+const { technology } = Astro.props;
+---
+
+<div
+  data-motion="technology-item"
+  class="flex items-center gap-[13px] border-b border-line py-[15px] odd:pr-4 even:border-l even:pl-4 max-md:odd:pr-[10px] max-md:even:pl-[10px]"
+>
+  <span data-motion="technology-icon" class="grid h-[42px] w-[42px] shrink-0 place-items-center bg-[#1c2b3e]">
+    <img
+      class:list={["h-[26px] w-[26px] object-contain", technology.outlined && "drop-shadow-[1px_0_0_#68a9ff]"]}
+      src={technology.icon}
+      alt={`${technology.name} logo`}
+      loading="lazy"
+    />
+  </span>
+  <div>
+    <h4 class="font-display text-base font-semibold max-md:text-[.82rem]">{technology.name}</h4>
+    <p class="mt-[3px] font-mono text-[.62rem] text-[#737a70]">{technology.kind}</p>
+  </div>
+</div>

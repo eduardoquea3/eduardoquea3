@@ -1,0 +1,28 @@
+---
+import { technologyCategories } from "../data/technologies";
+import SectionLabel from "./SectionLabel.astro";
+import SectionTitle from "./SectionTitle.astro";
+import TechnologyCategory from "./TechnologyCategory.astro";
+---
+
+<section
+  data-motion="technology"
+  class="mx-auto w-[min(1120px,calc(100%-64px))] border-t border-line pb-40 pt-[25px] max-md:w-[calc(100%-40px)] max-md:pb-[100px]"
+  id="tecnologias"
+>
+  <SectionLabel number="02" label="Tecnologías" />
+  <div
+    data-motion="technology-heading"
+    class="mb-[55px] ml-[16.5%] mt-[70px] flex items-end justify-between max-md:mb-[35px] max-md:ml-0 max-md:mt-[50px] max-md:block"
+  >
+    <SectionTitle lead="Tecnologías" accent="que uso." />
+    <p class="mr-[10%] max-w-[220px] text-[.85rem] leading-[1.5] text-[#7d8378] max-md:mt-5">
+      Frontend, backend y herramientas que forman parte de mi trabajo.
+    </p>
+  </div>
+  <div class="space-y-24 max-md:space-y-16">
+    {technologyCategories.map((category, index) => (
+      <TechnologyCategory category={category} reversed={index % 2 === 1} />
+    ))}
+  </div>
+</section>

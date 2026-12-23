@@ -1,0 +1,13 @@
+---
+interface Props {
+  lead: string;
+  accent: string;
+}
+
+const { lead, accent } = Astro.props;
+---
+
+<h2 class="font-display text-[clamp(2.7rem,5vw,5rem)] font-semibold leading-[.98] tracking-[-.08em]">
+  {lead}<br />
+  <span class="text-lime">{accent}</span>
+</h2>

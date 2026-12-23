@@ -1,0 +1,45 @@
+---
+import type { Project } from "../data/projects";
+import ProjectObject from "./three/ProjectObject";
+
+interface Props {
+  project: Project;
+  number: string;
+}
+
+const { project, number } = Astro.props;
+---
+
+<article data-motion="project-card">
+  <a
+    class="block"
+    href={project.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Ver ${project.name} en GitHub (abre en una nueva pestaña)`}
+  >
+    <div
+      class:list={[
+        "relative flex h-[280px] items-center justify-center overflow-hidden p-[17px] text-page max-md:h-[250px]",
+        project.coverClass,
+      ]}
+    >
+      <span class="absolute left-[17px] top-[17px] font-mono text-[.61rem]">{number}</span>
+      <ProjectObject client:visible={{ rootMargin: "300px" }} model={project.model} palette={project.palette} glyph={project.glyph} />
+      <span class="absolute bottom-[17px] right-[17px] font-mono text-[.72rem]">
+        Ver repositorio <b class="ml-[9px] inline-block text-[1.15rem] leading-none">↗</b>
+      </span>
+    </div>
+  </a>
+  <div class="pt-[21px]">
+    <h3 class="font-display text-[1.35rem] font-semibold">{project.name}</h3>
+    <p class="my-[11px] max-w-[390px] text-[.78rem] leading-[1.55] text-[#90968a]">{project.description}</p>
+    <div role="list" aria-label={`Tecnologías utilizadas en ${project.name}`} class="flex flex-wrap items-center gap-3">
+      {project.stack.map(({ name, icon }) => (
+        <span role="listitem" title={name}>
+          <img class="h-8 w-8 object-contain" src={icon} alt={name} loading="lazy" />
+        </span>
+      ))}
+    </div>
+  </div>
+</article>
